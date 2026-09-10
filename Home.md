@@ -1,96 +1,69 @@
-# Documentação — Nitro Alcohol Intelligence (Android)
+# Wiki NitroDash
 
-_Area: hub · Atualizado em: 2026-09-10 · Commit base: sem-git · Responsavel: agente documentador-app_
+Documentação técnica dos dois produtos da plataforma de inteligência de consumo
+de álcool da **Nitro** — divisão de tecnologia da *Deixa Comigo Bebidas*.
+Público-alvo: a equipe de engenharia. Idioma: **pt-BR**.
 
-Documentação técnica do **aplicativo Android** da Nitro Alcohol Intelligence — a
-contraparte móvel do painel web `Dashboards/index.html` do projeto irmão
-`Dashboards_alcohol`. Público-alvo: a equipe de engenharia da Nitro.
+Cada produto tem sua própria árvore de documentação, com nomes de página
+prefixados por `Web-` e `App-`. Use a barra lateral para navegar, ou comece pelo
+hub de cada um.
 
-- **Stack:** Kotlin · Jetpack Compose · Material 3 · Gradle KTS
-- **Pacote:** `br.com.nitro.alcoholintel`
-- **minSdk 24 · targetSdk 35 · compileSdk 35 · JDK 17**
-- **Versão documentada:** `1.0.0` (`versionCode = 1`)
-- **Processamento 100% local:** nenhuma chamada de rede, nenhum dado sai do aparelho.
+| Produto | O que é | Stack | Hub |
+|---|---|---|---|
+| 🖥️ **Painel web** | Dashboard single-file de consumo global de álcool, com mapa coroplético, chat sobre os dados filtrados e clima na topbar | HTML + CSS + JS em um arquivo, zero dependência · Gemini · Supabase · Vercel | [Documentação do painel web](Web-Home) |
+| 📱 **App Android** | A contraparte móvel do painel, com um insight por tela e a base embutida no aparelho | Kotlin · Jetpack Compose · Material 3 · minSdk 24 | [Documentação do app](App-Home) |
 
-> **Nota**
-> Toda a documentação está em pt-BR e vive **apenas** dentro de `Documentacao/`.
-> O código-fonte é a fonte de verdade; quando esta documentação divergir do
-> código, o código vence e a divergência deve ser registrada em
-> [estado](Meta-Estado-da-Documentacao).
+## Por onde começar
 
-## Mapa da documentação
+**Se você vai mexer no painel web:**
 
-### 00 · Visão geral
-| Página | Conteúdo |
-|---|---|
-| [Contexto e escopo](Contexto-e-Escopo) | O que é o app, para quem, fronteiras do sistema |
-| [Paridade com o site](Paridade-com-o-Site) | O que é igual e o que difere de `Dashboards_alcohol` |
-| [Glossário](Glossario) | Termos de negócio, Android e estatística |
+1. [Contexto e escopo](Web-Contexto-e-Escopo) — o quê e por quê
+2. [Visão geral da arquitetura](Web-Arquitetura-Visao-Geral) — como as peças se encaixam
+3. [Pipeline de dados](Web-Arquitetura-Pipeline-de-Dados) — do arquivo solto ao painel renderizado
+4. [Modelo de estado (objeto `S`)](Web-Arquitetura-Modelo-de-Estado) — o coração do dashboard
+5. [Ambiente local](Web-Operacao-Ambiente-Local) — como rodar
 
-### 01 · Arquitetura
-| Página | Conteúdo |
-|---|---|
-| [Visão geral](Arquitetura-Visao-Geral) | Módulos Gradle, camadas, diagrama de componentes |
-| [Navegação](Arquitetura-Navegacao) | Grafo de telas, rotas, gaveta, transições |
-| [Gerenciamento de estado](Arquitetura-Gerenciamento-de-Estado) | Estado global (métrica, continentes) e escopo |
-| [Camada de dados](Arquitetura-Camada-de-Dados) | Leitura de `assets/drinks.csv`, parsing, modelos |
-| [Design system](Arquitetura-Design-System) | Tokens de cor, tipografia Poppins, Material 3 |
-| [ADRs](ADRs) | Registro de decisões de arquitetura |
+**Se você vai mexer no app Android:**
 
-### 02 · Referência
-| Página | Conteúdo |
-|---|---|
-| [Índice de símbolos](Referencia-Indice-de-Simbolos) | Símbolo → arquivo:linha |
-| [Telas](Referencia-Telas) | Uma seção por tela, com contrato de entrada/saída |
-| [Componentes](Referencia-Componentes) | Composables reutilizáveis (cartões, gráficos, tabelas) |
-| [Modelos e tipos](Referencia-Modelos-e-Tipos) | Data classes, enums, sealed types |
-| [Estatística](Referencia-Estatistica) | Soma, média, mediana, desvio, Pearson, Sturges, regressão |
+1. [Contexto e escopo](App-Contexto-e-Escopo) — o quê e por quê
+2. [Visão geral da arquitetura](App-Arquitetura-Visao-Geral) — módulos e camadas
+3. [Gerenciamento de estado](App-Arquitetura-Gerenciamento-de-Estado) — o coração do app
+4. [Navegação](App-Arquitetura-Navegacao) — como o usuário anda entre telas
+5. [Ambiente de desenvolvimento](App-Operacao-Ambiente-de-Desenvolvimento) — como rodar
 
-### 03 · Dados
-| Página | Conteúdo |
-|---|---|
-| [Dicionário de dados](Dados-Dicionario-de-Dados) | `drinks.csv` embutido: colunas, tipos, domínio |
-| [Qualidade e validação](Dados-Qualidade-e-Validacao) | Casos degenerados (filtro vazio, país sem dado) |
+**Se você quer entender a relação entre os dois:** comece pela
+[paridade com o site](App-Paridade-com-o-Site), que lista tela a tela o que é
+igual e o que difere.
 
-### 04 · Operação
-| Página | Conteúdo |
-|---|---|
-| [Ambiente de desenvolvimento](Operacao-Ambiente-de-Desenvolvimento) | JDK, Android Studio, SDK, `local.properties` |
-| [Build e variantes](Operacao-Build-e-Variantes) | `gradlew`, debug/release, ProGuard, assinatura |
-| [Distribuição](Operacao-Distribuicao) | Geração de APK/AAB e caminho de publicação |
-| [Runbooks](Operacao-Runbooks) | Sintoma → diagnóstico → ação |
+## Decisões de arquitetura
 
-### 05 · Qualidade
-| Página | Conteúdo |
-|---|---|
-| [Estratégia de testes](Qualidade-Estrategia-de-Testes) | Unidade, instrumentado, previews de Compose |
-| [Segurança e privacidade](Qualidade-Seguranca-e-Privacidade) | Zero rede, LGPD, permissões, segredos, ProGuard |
-| [Acessibilidade](Qualidade-Acessibilidade) | Contraste, semântica, TalkBack, tamanhos de fonte |
-| [Desempenho](Qualidade-Desempenho) | Recomposição, custo de parsing e de gráficos |
+As decisões estruturais de cada produto estão registradas como ADRs. Os dois
+projetos numeram a partir de `0001` de forma independente — por isso o prefixo
+na wiki importa: [ADR-0001 do painel web](Web-ADR-0001-single-file-zero-dependencia)
+e [ADR-0001 do app](App-ADR-0001-registro-unico-de-metricas) tratam de assuntos
+diferentes.
 
-### _meta
-| Página | Conteúdo |
-|---|---|
-| [Estado](Meta-Estado-da-Documentacao) | Estado documentado, cobertura, lacunas e backlog |
-| [Histórico de execuções](Meta-Historico-de-Execucoes) | Uma linha por execução do agente |
-| [Convenções de documentação](Meta-Convencoes-de-Documentacao) | Estilo, formatação, como referenciar código |
+- [ADRs do painel web](Web-ADRs) — 7 decisões
+- [ADRs do app Android](App-ADRs) — 6 decisões
 
-## Como navegar
+## Convenções desta wiki
 
-O código está em `app/src/main/java/br/com/nitro/alcoholintel/`, organizado em
-três blocos: a **raiz** (`MainActivity`, `DashboardViewModel`), a **camada de
-dados** (`data/`) e a **camada de UI** (`ui/`, com `components/`, `screens/` e
-`theme/`). Se você é novo no projeto, leia nesta ordem:
-
-1. [Contexto e escopo](Contexto-e-Escopo) — o quê e por quê
-2. [Visão geral de arquitetura](Arquitetura-Visao-Geral) — como as peças se encaixam
-3. [Gerenciamento de estado](Arquitetura-Gerenciamento-de-Estado) — o coração do app
-4. [Navegação](Arquitetura-Navegacao) — como o usuário anda entre telas
-5. [Telas](Referencia-Telas) — o que cada tela responde
+- Cada página abre com uma linha de metadados em itálico (área, data de
+  atualização, commit base e responsável), convertida do frontmatter da
+  documentação de origem.
+- Caminhos de código aparecem como `código inline`, nunca como link — a wiki não
+  alcança os arquivos do repositório.
+- O código-fonte é a fonte de verdade. Quando esta wiki divergir do código, o
+  código vence, e a divergência deve ser registrada no estado da documentação
+  do projeto correspondente ([painel web](Web-Meta-Estado-da-Documentacao) ·
+  [app](App-Meta-Estado-da-Documentacao)).
+- A documentação de origem vive em `Documentacao/` no repositório do painel web
+  e em `Documentacao/` no projeto do app. Alterações devem ser feitas lá e
+  republicadas aqui, não editadas direto na wiki.
 
 ## Veja também
 
-- [Contexto e escopo](Contexto-e-Escopo)
-- [Visão geral de arquitetura](Arquitetura-Visao-Geral)
-- [Estado da documentação](Meta-Estado-da-Documentacao)
-- [Convenções de documentação](Meta-Convencoes-de-Documentacao)
+- [Estado e lacunas da documentação do painel web](Web-Meta-Estado-da-Documentacao)
+- [Estado e lacunas da documentação do app](App-Meta-Estado-da-Documentacao)
+- [Convenções de documentação do painel web](Web-Meta-Convencoes-de-Documentacao)
+- [Convenções de documentação do app](App-Meta-Convencoes-de-Documentacao)

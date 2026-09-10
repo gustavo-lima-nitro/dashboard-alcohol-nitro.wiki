@@ -1,1 +1,1 @@
-_Documentação técnica interna — Nitro, divisão de tecnologia da Deixa Comigo Bebidas. Conteúdo em pt-BR. O código-fonte é a fonte de verdade; divergências são registradas em [Estado da documentação](Meta-Estado-da-Documentacao)._
+_Documentação técnica interna — Nitro, divisão de tecnologia da Deixa Comigo Bebidas. Conteúdo em pt-BR. O código-fonte é a fonte de verdade; divergências são registradas no estado da documentação de cada projeto ([painel web](Web-Meta-Estado-da-Documentacao) · [app Android](App-Meta-Estado-da-Documentacao))._
