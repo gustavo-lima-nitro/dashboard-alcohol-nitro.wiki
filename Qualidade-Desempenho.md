@@ -43,7 +43,7 @@ Boas práticas já presentes:
 - `ScatterScreen`, `DistributionScreen`, `InsightsScreen`, `DataScreen` memoizam
   seus derivados.
 
-> **Atencao**
+> **Atenção**
 > `OverviewScreen` **não** memoiza: `Stats.summarize` e as médias por tipo são
 > chamadas direto no corpo do composable (`OverviewScreen.kt:43`, `:155`). Isso
 > recalcula a cada recomposição da tela. Para 193 linhas é barato e não causa jank

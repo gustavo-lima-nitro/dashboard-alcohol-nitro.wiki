@@ -74,7 +74,7 @@ val den = sqrt(dx * dy)
 return if (den == 0.0) null else num / den
 ```
 
-> **Atencao**
+> **Atenção**
 > Correlação com `TOTAL` é **parcialmente tautológica** quando o total foi
 > [derivado das doses](Arquitetura-Camada-de-Dados#total-derivado): o
 > total agrega os três tipos. Por isso a tela de

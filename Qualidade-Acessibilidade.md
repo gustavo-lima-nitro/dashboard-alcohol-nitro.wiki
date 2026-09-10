@@ -20,7 +20,7 @@ principal (`Ink`, `#EAF2F7`) sobre `Navy900` tem contraste alto. Os níveis
 `Ink3`/`Ink4` (48%/28%) são usados só em texto secundário e metadados — legíveis,
 mas de baixo contraste por design.
 
-> **Atencao**
+> **Atenção**
 > `Ink4` (opacidade ~28%) em textos pequenos (`labelSmall`, 9sp) fica próximo do
 > limite de contraste WCAG. Aceitável para rótulos decorativos, arriscado para
 > informação essencial. Vale auditar caso algum dado crítico use `Ink4`.

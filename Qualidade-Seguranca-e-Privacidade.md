@@ -60,7 +60,7 @@ XML se algum dia o app passar a persistir estado.
 
 ## Segredos e keystore
 
-> **Atencao**
+> **Atenção**
 > Nunca copie para esta documentação senhas, tokens, chaves, keystores, o
 > conteúdo de `local.properties` ou qualquer PII. Documente apenas o **nome** da
 > propriedade, com valor mascarado — por exemplo `sdk.dir=<caminho local do dev>`.

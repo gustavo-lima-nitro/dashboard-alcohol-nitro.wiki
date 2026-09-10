@@ -81,7 +81,7 @@ o encolhimento. Como não há reflexão nem serialização, não são necessári
 
 ## Assinatura
 
-> **Atencao**
+> **Atenção**
 > A variante `release` é assinada com a **chave de debug de propósito**
 > (`signingConfig = signingConfigs.getByName("debug")`, `app/build.gradle.kts:28`).
 > Isso entrega um APK instalável sem exigir um keystore de release no repositório,

@@ -23,7 +23,7 @@ manual, em emulador.
 | Previews de Compose | Não (explícitos) | Nenhum `@Preview` definido |
 | Validação manual | Sim | Registrada no `README.md` (ver abaixo) |
 
-> **Atencao**
+> **Atenção**
 > A ausência de testes é a maior lacuna de qualidade do projeto. O parser
 > tolerante e as estatísticas são exatamente o tipo de código que se beneficia de
 > testes de unidade — funções puras, muitos casos-limite. Registrado como backlog

@@ -74,7 +74,7 @@ com escape `""` e as duas convenções decimais (`1.234,5` e `1,234.5`). Linha s
 nome de país é descartada (`DrinksRepository.kt:33`). Detalhe em
 [camada de dados](Arquitetura-Camada-de-Dados#o-parser-tolerante).
 
-> **Atencao**
+> **Atenção**
 > Não há testes automatizados exercendo esses ramos hoje (ver
 > [estratégia de testes](Qualidade-Estrategia-de-Testes)). A robustez é
 > por construção, não por suíte. Um CSV malformado que passe pelo parser sem
